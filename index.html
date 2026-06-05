@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeLogicPro — Control Inteligente de Servicios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#grad-logo)"/>
+            <path d="M8 14h4l2-4 2 8 2-4h2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="grad-logo" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">DeLogic<strong>Pro</strong></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+        <li><a href="#modulos">Módulos</a></li>
+        <li><a href="#flujo">Flujo Diario</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#contacto" class="btn btn-nav">Solicitar Demo</a>
+      <button class="nav-burger" id="navBurger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#como-funciona">¿Cómo funciona?</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#flujo">Flujo Diario</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contacto" class="btn btn-primary w-full">Solicitar Demo</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Sistema activo y en producción
+      </div>
+      <h1 class="hero-title">
+        Control inteligente<br />
+        de servicios con<br />
+        <span class="gradient-text">tecnología QR</span>
+      </h1>
+      <p class="hero-desc">
+        Conecta conductores con técnicos en segundos. Registra cada jornada laboral automáticamente, monitorea tus vehículos en tiempo real y genera reportes al instante.
+      </p>
+      <div class="hero-actions">
+        <a href="#como-funciona" class="btn btn-primary btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+          Ver cómo funciona
+        </a>
+        <a href="#modulos" class="btn btn-outline btn-lg">Explorar módulos</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Digital</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value">Tiempo real</span>
+          <span class="stat-label">Monitoreo</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value">0 papel</span>
+          <span class="stat-label">Reportes automáticos</span>
+        </div>
+      </div>
+    </div>
+    <!-- Hero visual -->
+    <div class="hero-visual">
+      <div class="dashboard-mockup">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="mockup-title">Dashboard — DeLogicPro</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-cards">
+            <div class="mockup-card card-blue">
+              <div class="mcard-label">Total Vehículos</div>
+              <div class="mcard-value">24</div>
+              <div class="mcard-bar"><span style="width:85%"></span></div>
+            </div>
+            <div class="mockup-card card-green">
+              <div class="mcard-label">En Servicio</div>
+              <div class="mcard-value">18</div>
+              <div class="mcard-bar"><span style="width:75%"></span></div>
+            </div>
+            <div class="mockup-card card-purple">
+              <div class="mcard-label">Finalizados</div>
+              <div class="mcard-value">4</div>
+              <div class="mcard-bar"><span style="width:17%"></span></div>
+            </div>
+            <div class="mockup-card card-gray">
+              <div class="mcard-label">Disponibles</div>
+              <div class="mcard-value">2</div>
+              <div class="mcard-bar"><span style="width:8%"></span></div>
+            </div>
+          </div>
+          <div class="mockup-table">
+            <div class="mtable-head">
+              <span>Conductor</span><span>Técnico</span><span>Estado</span>
+            </div>
+            <div class="mtable-row">
+              <span>Carlos Ruiz</span><span>Téc. 01</span>
+              <span class="badge-status green">En servicio</span>
+            </div>
+            <div class="mtable-row">
+              <span>Ana López</span><span>Téc. 03</span>
+              <span class="badge-status green">En servicio</span>
+            </div>
+            <div class="mtable-row">
+              <span>Juan Mesa</span><span>Téc. 02</span>
+              <span class="badge-status gray">Finalizado</span>
+            </div>
+            <div class="mtable-row">
+              <span>María Gil</span><span>Téc. 05</span>
+              <span class="badge-status green">En servicio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating QR Card -->
+      <div class="float-card qr-card">
+        <div class="qr-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="2" y="2" width="16" height="16" rx="2" stroke="#6366F1" stroke-width="2"/>
+            <rect x="6" y="6" width="8" height="8" rx="1" fill="#6366F1"/>
+            <rect x="22" y="2" width="16" height="16" rx="2" stroke="#6366F1" stroke-width="2"/>
+            <rect x="26" y="6" width="8" height="8" rx="1" fill="#6366F1"/>
+            <rect x="2" y="22" width="16" height="16" rx="2" stroke="#6366F1" stroke-width="2"/>
+            <rect x="6" y="26" width="8" height="8" rx="1" fill="#6366F1"/>
+            <rect x="22" y="22" width="4" height="4" rx="1" fill="#6366F1"/>
+            <rect x="30" y="22" width="4" height="4" rx="1" fill="#6366F1"/>
+            <rect x="22" y="30" width="4" height="4" rx="1" fill="#6366F1"/>
+            <rect x="30" y="30" width="4" height="4" rx="1" fill="#6366F1"/>
+            <rect x="26" y="26" width="4" height="4" rx="1" fill="#8B5CF6"/>
+          </svg>
+        </div>
+        <div class="qr-info">
+          <div class="qr-name">Técnico · ID-0042</div>
+          <div class="qr-sub">QR generado y activo</div>
+        </div>
+        <div class="qr-check">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+        </div>
+      </div>
+      <!-- Floating notif -->
+      <div class="float-card notif-card">
+        <div class="notif-icon">📲</div>
+        <div class="notif-info">
+          <div class="notif-title">Servicio iniciado</div>
+          <div class="notif-sub">Carlos Ruiz — hace 2 min</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">El proceso</div>
+        <h2 class="section-title">¿Cómo funciona el sistema?</h2>
+        <p class="section-desc">Un flujo simple de tres pasos que conecta a conductores con sus técnicos asignados en segundos, dejando un registro automático y preciso.</p>
+      </div>
+
+      <div class="flow-steps">
+        <div class="flow-step" data-animate>
+          <div class="step-number">01</div>
+          <div class="step-icon step-icon-blue">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="step-title">El admin registra técnicos</h3>
+          <p class="step-desc">El administrador ingresa a la plataforma web y registra a cada técnico con su nombre, identificación y teléfono. El sistema le asigna un ID único.</p>
+        </div>
+
+        <div class="flow-arrow">
+          <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
+            <path d="M0 12h36M28 4l8 8-8 8" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="flow-step" data-animate>
+          <div class="step-number">02</div>
+          <div class="step-icon step-icon-purple">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h.01M14 17h.01M17 14h.01M20 14h.01M20 17h.01M17 20h.01M20 20h.01"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Se genera el QR del técnico</h3>
+          <p class="step-desc">Con un clic, la plataforma genera un código QR único para cada técnico. Este QR puede imprimirse o mostrarse desde el celular del técnico.</p>
+        </div>
+
+        <div class="flow-arrow">
+          <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
+            <path d="M0 12h36M28 4l8 8-8 8" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="flow-step" data-animate>
+          <div class="step-number">03</div>
+          <div class="step-icon step-icon-green">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <path d="M12 18h.01"/>
+              <path d="M9 7h6M9 11h6"/>
+            </svg>
+          </div>
+          <h3 class="step-title">El conductor escanea el QR</h3>
+          <p class="step-desc">El conductor abre la app móvil, inicia sesión y escanea el QR del técnico. ¡Listo! El sistema registra el enlace, el horario y el vehículo de forma automática.</p>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <div class="flow-result" data-animate>
+        <div class="result-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2">
+            <polyline points="20,6 9,17 4,12"/>
+          </svg>
+        </div>
+        <div class="result-content">
+          <strong>Resultado automático:</strong> El sistema crea un registro con el conductor, técnico asignado, placa del vehículo, hora de inicio y estado del servicio — sin ningún papeleo.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section class="section section-alt" id="roles">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Usuarios del sistema</div>
+        <h2 class="section-title">Dos roles, una sola plataforma</h2>
+        <p class="section-desc">El sistema está diseñado para que cada actor tenga exactamente las herramientas que necesita, sin complejidad innecesaria.</p>
+      </div>
+
+      <div class="roles-grid">
+        <div class="role-card role-admin" data-animate>
+          <div class="role-header">
+            <div class="role-avatar admin-avatar">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="role-tag">Plataforma Web</div>
+              <h3 class="role-name">Administrador</h3>
+            </div>
+          </div>
+          <p class="role-desc">Gestiona toda la operación desde el navegador web. Tiene control total sobre técnicos, conductores, servicios y solicitudes.</p>
+          <ul class="role-perms">
+            <li><span class="perm-check">✓</span> Registrar y gestionar técnicos</li>
+            <li><span class="perm-check">✓</span> Crear cuentas de conductores</li>
+            <li><span class="perm-check">✓</span> Generar y compartir códigos QR</li>
+            <li><span class="perm-check">✓</span> Monitorear servicios en tiempo real</li>
+            <li><span class="perm-check">✓</span> Aprobar o rechazar solicitudes</li>
+            <li><span class="perm-check">✓</span> Exportar reportes a Excel</li>
+          </ul>
+          <div class="role-device">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Acceso desde computador o tablet
+          </div>
+        </div>
+
+        <div class="roles-connector">
+          <div class="connector-line"></div>
+          <div class="connector-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+            </svg>
+          </div>
+          <div class="connector-label">Enlace por QR</div>
+          <div class="connector-line"></div>
+        </div>
+
+        <div class="role-card role-driver" data-animate>
+          <div class="role-header">
+            <div class="role-avatar driver-avatar">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="role-tag driver-tag">App Móvil</div>
+              <h3 class="role-name">Conductor</h3>
+            </div>
+          </div>
+          <p class="role-desc">Opera desde su celular personal. Su única acción es iniciar sesión y escanear el QR del técnico al inicio de su jornada.</p>
+          <ul class="role-perms">
+            <li><span class="perm-check perm-green">✓</span> Iniciar sesión con email y contraseña</li>
+            <li><span class="perm-check perm-green">✓</span> Escanear el QR del técnico asignado</li>
+            <li><span class="perm-check perm-green">✓</span> Registrar inicio de servicio</li>
+            <li><span class="perm-check perm-green">✓</span> Finalizar su jornada laboral</li>
+            <li><span class="perm-x">✗</span> Acceso a datos de otros conductores</li>
+            <li><span class="perm-x">✗</span> Acceso a la plataforma web</li>
+          </ul>
+          <div class="role-device driver-device">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            Solo desde la app móvil
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULOS -->
+  <section class="section" id="modulos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Funcionalidades</div>
+        <h2 class="section-title">Todo lo que necesitas en un solo lugar</h2>
+        <p class="section-desc">Cada módulo está diseñado para cubrir una necesidad específica de tu operación, desde el registro hasta el reporte final.</p>
+      </div>
+
+      <div class="modules-grid">
+
+        <div class="module-card module-featured" data-animate>
+          <div class="module-icon-wrap mod-icon-indigo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <path d="M9 9h6M9 12h6M9 15h4"/>
+            </svg>
+          </div>
+          <div class="module-badge">Principal</div>
+          <h3 class="module-title">Dashboard</h3>
+          <p class="module-desc">Panel de control con estadísticas en tiempo real. Ve cuántos vehículos están en servicio, finalizados o disponibles. Incluye gráfico visual y tablas resumen.</p>
+          <ul class="module-features">
+            <li>4 tarjetas de estadísticas en vivo</li>
+            <li>Gráfico donut de distribución</li>
+            <li>Tabla de técnicos con estado actual</li>
+            <li>Tabla de conductores registrados</li>
+          </ul>
+        </div>
+
+        <div class="module-card" data-animate>
+          <div class="module-icon-wrap mod-icon-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Administración</h3>
+          <p class="module-desc">CRUD completo de técnicos y conductores. Registra, edita o elimina personal desde una interfaz intuitiva con validaciones automáticas.</p>
+          <ul class="module-features">
+            <li>Gestión de técnicos</li>
+            <li>Gestión de conductores / usuarios</li>
+            <li>Creación de cuentas en Firebase Auth</li>
+            <li>Generación de QR por técnico</li>
+          </ul>
+        </div>
+
+        <div class="module-card" data-animate>
+          <div class="module-icon-wrap mod-icon-green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Servicios</h3>
+          <p class="module-desc">Historial completo de todos los servicios registrados. Filtra por rango de fechas y consulta quién trabajó con quién en cualquier día pasado.</p>
+          <ul class="module-features">
+            <li>Historial completo de servicios</li>
+            <li>Filtro por rango de fechas</li>
+            <li>Hora de conexión y desconexión</li>
+            <li>Exportación a Excel</li>
+          </ul>
+        </div>
+
+        <div class="module-card" data-animate>
+          <div class="module-icon-wrap mod-icon-orange">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Nueva Solicitud</h3>
+          <p class="module-desc">Formulario completo para registrar solicitudes de servicio planificadas. Captura toda la información necesaria para coordinar la actividad.</p>
+          <ul class="module-features">
+            <li>Formulario con 13 campos</li>
+            <li>Gerencia, actividad y recorrido</li>
+            <li>Fecha y horario de la actividad</li>
+            <li>Confirmación automática al guardar</li>
+          </ul>
+        </div>
+
+        <div class="module-card" data-animate>
+          <div class="module-icon-wrap mod-icon-purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="9 11 12 14 22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Gestión de Solicitudes</h3>
+          <p class="module-desc">Revisa, aprueba o rechaza las solicitudes enviadas. Mantén un control claro del estado de cada pedido con trazabilidad completa.</p>
+          <ul class="module-features">
+            <li>Listado de todas las solicitudes</li>
+            <li>Aprobar o rechazar solicitudes</li>
+            <li>Ver detalle completo en modal</li>
+            <li>Registro de quién aprobó</li>
+          </ul>
+        </div>
+
+        <div class="module-card module-qr" data-animate>
+          <div class="module-icon-wrap mod-icon-rose">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h.01M14 17h.01M17 14h.01M20 14h.01M20 17h.01M17 20h.01M20 20h.01"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Generación de QR</h3>
+          <p class="module-desc">Genera el código QR único de cada técnico con un solo clic. Imprímelo, guárdalo o compártelo digitalmente para que el conductor lo escanee.</p>
+          <ul class="module-features">
+            <li>QR único e irrepetible por técnico</li>
+            <li>Disponible en Dashboard y Admin</li>
+            <li>Opción de impresión directa</li>
+            <li>Reutilizable cada jornada</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUJO DIARIO -->
+  <section class="section section-dark" id="flujo">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag section-tag-light">Operación diaria</div>
+        <h2 class="section-title section-title-light">El flujo del día a día</h2>
+        <p class="section-desc section-desc-light">Cinco pasos claros que aseguran el control total de cada jornada laboral, desde la apertura hasta el reporte final.</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot dot-indigo">
+            <span>1</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-who">
+              <span class="who-badge who-admin">Administrador</span>
+            </div>
+            <h3 class="timeline-title">Preparación de la jornada</h3>
+            <p class="timeline-desc">El administrador ingresa a la plataforma web, verifica que los técnicos estén disponibles y asegura que cada uno tenga su código QR listo (impreso o en el celular).</p>
+            <div class="timeline-tip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              Si hay técnicos nuevos, créalos en el módulo de Administración antes de iniciar.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot dot-green">
+            <span>2</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-who">
+              <span class="who-badge who-driver">Conductor</span>
+              <span class="who-badge who-tecnico">Técnico</span>
+            </div>
+            <h3 class="timeline-title">Escaneo del QR — Inicio de servicio</h3>
+            <p class="timeline-desc">El conductor abre la app móvil, inicia sesión con su email y contraseña, y escanea el código QR que el técnico le muestra. El sistema registra automáticamente el enlace.</p>
+            <div class="timeline-tip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              Este paso es único por jornada. Un conductor — un técnico — un registro.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot dot-blue">
+            <span>3</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-who">
+              <span class="who-badge who-admin">Administrador</span>
+            </div>
+            <h3 class="timeline-title">Monitoreo en tiempo real</h3>
+            <p class="timeline-desc">Desde el Dashboard, el administrador puede ver en cualquier momento cuántos vehículos están activos, cuáles finalizaron y cuáles no han iniciado. Sin llamadas, sin papeles.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot dot-orange">
+            <span>4</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-who">
+              <span class="who-badge who-driver">Conductor</span>
+            </div>
+            <h3 class="timeline-title">Finalización del servicio</h3>
+            <p class="timeline-desc">Al terminar la jornada, el conductor abre la app móvil y finaliza el servicio. El sistema registra la hora de desconexión y el servicio queda como "Finalizado".</p>
+            <div class="timeline-tip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              El técnico vuelve a estar disponible para el día siguiente automáticamente.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot dot-purple">
+            <span>5</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-who">
+              <span class="who-badge who-admin">Administrador</span>
+            </div>
+            <h3 class="timeline-title">Reporte y cierre del día</h3>
+            <p class="timeline-desc">El administrador filtra los servicios del día en el módulo de Servicios, verifica que todos estén finalizados y exporta el reporte a Excel para archivo o análisis.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGIA -->
+  <section class="section" id="tech">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Tecnología</div>
+        <h2 class="section-title">Construido sobre bases sólidas</h2>
+        <p class="section-desc">Usamos las tecnologías más confiables del mercado para garantizar disponibilidad, seguridad y escalabilidad.</p>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card" data-animate>
+          <div class="tech-icon tech-angular">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#DD0031"><path d="M12 2L2 6.5l1.5 13L12 22l8.5-2.5L22 6.5z"/><path d="M12 2v20M8 15h8M7 9l5 12 5-12" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+          </div>
+          <h4 class="tech-name">Angular 19</h4>
+          <p class="tech-desc">Framework frontend de última generación con Signals y rendimiento optimizado.</p>
+        </div>
+        <div class="tech-card" data-animate>
+          <div class="tech-icon tech-firebase">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#FFA000"><path d="M5 3l2 9-4 8h14l-4-8 2-9-5 5z"/><path d="M5 3l5 5-2-8z" fill="#F57C00"/></svg>
+          </div>
+          <h4 class="tech-name">Firebase</h4>
+          <p class="tech-desc">Base de datos en tiempo real y autenticación segura con Google Firestore.</p>
+        </div>
+        <div class="tech-card" data-animate>
+          <div class="tech-icon tech-material">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#1976D2"><path d="M12 2L4 6v12l8 4 8-4V6z"/><path d="M12 2v18M4 6l8 4 8-4" fill="none" stroke="#fff" stroke-width="1"/></svg>
+          </div>
+          <h4 class="tech-name">Material Design</h4>
+          <p class="tech-desc">Interfaz profesional con componentes de Angular Material y diseño responsive.</p>
+        </div>
+        <div class="tech-card" data-animate>
+          <div class="tech-icon tech-qr">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.5">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h.01M14 17h.01M17 14h.01M20 14h.01M17 20h.01"/>
+            </svg>
+          </div>
+          <h4 class="tech-name">Códigos QR</h4>
+          <p class="tech-desc">Generación y lectura de QR en tiempo real para el enlace conductor-técnico.</p>
+        </div>
+        <div class="tech-card" data-animate>
+          <div class="tech-icon tech-excel">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#217346"><rect width="24" height="24" rx="3"/><path d="M8 7l4 5-4 5M13 7h3M13 12h3M13 17h3" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h4 class="tech-name">Exportación Excel</h4>
+          <p class="tech-desc">Reportes descargables en formato .xlsx con todos los datos de servicios y solicitudes.</p>
+        </div>
+        <div class="tech-card" data-animate>
+          <div class="tech-icon tech-cloud">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          </div>
+          <h4 class="tech-name">Cloud Hosting</h4>
+          <p class="tech-desc">Disponible 24/7 desde cualquier navegador, sin instalaciones ni actualizaciones manuales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container faq-container">
+      <div class="section-header">
+        <div class="section-tag">Preguntas frecuentes</div>
+        <h2 class="section-title">¿Tienes dudas?</h2>
+        <p class="section-desc">Estas son las preguntas más comunes sobre el sistema. Si no encuentras tu respuesta, contáctanos.</p>
+      </div>
+
+      <div class="faq-list">
+
+        <div class="faq-item" data-animate>
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Qué necesita el conductor para usar el sistema?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Solo necesita un celular con la app móvil instalada y sus credenciales de acceso (email y contraseña) que el administrador le proporciona al momento de registrarlo en la plataforma.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-animate>
+          <button class="faq-question" aria-expanded="false">
+            <span>¿El código QR cambia cada día?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>No. Cada técnico tiene un único QR permanente ligado a su ID en el sistema. El mismo QR se reutiliza cada jornada. Solo cambia si el técnico es eliminado y recreado en el sistema.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-animate>
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Puede un conductor cambiar de técnico durante el día?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Sí, pero debe finalizar el servicio actual desde la app móvil antes de escanear el QR de otro técnico. Cada escaneo crea un nuevo registro de servicio.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-animate>
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Puedo consultar servicios de semanas anteriores?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Sí. En el módulo de Servicios puedes filtrar por cualquier rango de fechas y ver el historial completo. Toda la información se almacena en la nube de manera permanente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-animate>
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Qué pasa si un conductor pierde o olvida su contraseña?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>El administrador puede actualizar la contraseña del conductor desde el módulo de Administración → Usuarios → Editar, sin necesidad de eliminar y recrear la cuenta.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-animate>
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Los datos están seguros?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Sí. El sistema usa Firebase Authentication de Google para la autenticación y Firestore para el almacenamiento, ambos con cifrado en tránsito (HTTPS) y en reposo. Los datos no son compartidos con terceros.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-animate>
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Cuántos administradores puede tener el sistema?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Sin límite. Pueden registrarse múltiples usuarios con rol de administrador, cada uno con sus propias credenciales de acceso y con control total sobre la plataforma.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA CONTACTO -->
+  <section class="section cta-section" id="contacto">
+    <div class="cta-bg">
+      <div class="cta-orb cta-orb-1"></div>
+      <div class="cta-orb cta-orb-2"></div>
+    </div>
+    <div class="container cta-content">
+      <div class="cta-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect width="48" height="48" rx="16" fill="rgba(99,102,241,0.2)"/>
+          <path d="M24 12L36 18v12L24 36 12 30V18L24 12z" stroke="#A5B4FC" stroke-width="2"/>
+          <path d="M24 12v24M12 18l12 6 12-6" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="cta-title">¿Listo para digitalizar tu operación?</h2>
+      <p class="cta-desc">Elimina el papeleo, controla tus servicios en tiempo real y genera reportes automáticos. Tu equipo lo agradecerá desde el primer día.</p>
+      <div class="cta-actions">
+        <a href="mailto:jhormanguatava@gmail.com" class="btn btn-white btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contactar ahora
+        </a>
+        <a href="#como-funciona" class="btn btn-outline-light btn-lg">Ver cómo funciona</a>
+      </div>
+      <div class="cta-features">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg> Sin instalación</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg> Acceso inmediato</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg> Soporte incluido</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <span class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="url(#grad-footer)"/>
+              <path d="M8 14h4l2-4 2 8 2-4h2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="grad-footer" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6366F1"/>
+                  <stop offset="1" stop-color="#8B5CF6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="logo-text">DeLogic<strong>Pro</strong></span>
+        </a>
+        <p class="footer-tagline">Sistema de control de servicios con tecnología QR para equipos de campo.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Plataforma</h5>
+          <a href="#como-funciona">¿Cómo funciona?</a>
+          <a href="#modulos">Módulos</a>
+          <a href="#flujo">Flujo diario</a>
+        </div>
+        <div class="footer-col">
+          <h5>Soporte</h5>
+          <a href="#faq">Preguntas frecuentes</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 DeLogicPro. Todos los derechos reservados.</p>
+        <p class="footer-tech">Construido con Angular · Firebase · Material Design</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
